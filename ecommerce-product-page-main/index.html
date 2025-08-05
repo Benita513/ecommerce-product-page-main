@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sneaker Product Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo"><img src="images/logo.svg" /></div>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <img
+          src="images/icon-cart.svg"
+          alt="Cart"
+          id="cartIcon"
+          class="cart-icon"
+        />
+        <img src="images/image-avatar.png" alt="User" class="avatar" />
+      </div>
+    </nav>
+    <div class="cart-dropdown" id="cartDropdown">
+      <h4>Cart</h4>
+      <div class="cart-content" id="cartContent">
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="product-images">
+        <img
+          src="images/image-product-1.jpg"
+          alt="Main Shoe"
+          class="main-image"
+          id="mainImage"
+        />
+        <div class="thumbnails">
+          <img
+            src="images/image-product-1-thumbnail.jpg"
+            class="thumb active"
+            data-index="0"
+          />
+          <img
+            src="images/image-product-2-thumbnail.jpg"
+            class="thumb"
+            data-index="1"
+          />
+          <img
+            src="images/image-product-3-thumbnail.jpg"
+            class="thumb"
+            data-index="2"
+          />
+          <img
+            src="images/image-product-4-thumbnail.jpg"
+            class="thumb"
+            data-index="3"
+          />
+        </div>
+      </div>
+
+      <div class="product-details">
+        <h4 class="company">Sneaker Company</h4>
+        <h1 class="title">Fall Limited Edition Sneakers</h1>
+        <p class="description">
+          These low-profile sneakers are your perfect casual wear companion.
+          Featuring a durable rubber outer sole, they’ll withstand everything
+          the weather can offer.
+        </p>
+
+        <div class="price-box">
+          <div class="current-price">
+            $125.00 <span class="discount">50%</span>
+          </div>
+          <div class="original-price">$250.00</div>
+        </div>
+
+        <div class="purchase">
+          <div class="quantity">
+            <button class="minus" id="minus">-</button>
+            <span class="amount" id="amount">0</span>
+            <button class="plus" id="plus">+</button>
+          </div>
+          <button class="add-to-cart" id="addToCart">🛒 Add to cart</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+      <div class="lightbox-content">
+        <span id="closeBtn" class="close">&times;</span>
+
+        <img
+          id="lightboxMainImage"
+          src="images/image-product-1.jpg"
+          class="main-lightbox-image"
+          alt="Product"
+        />
+
+        <button class="nav left" id="prevBtn">&#10094;</button>
+        <button class="nav right" id="nextBtn">&#10095;</button>
+
+        <div class="lightbox-thumbnails">
+          <img
+            src="images/image-product-1-thumbnail.jpg"
+            class="thumb active"
+            data-index="0"
+          />
+          <img
+            src="images/image-product-2-thumbnail.jpg"
+            class="thumb"
+            data-index="1"
+          />
+          <img
+            src="images/image-product-3-thumbnail.jpg"
+            class="thumb"
+            data-index="2"
+          />
+          <img
+            src="images/image-product-4-thumbnail.jpg"
+            class="thumb"
+            data-index="3"
+          />
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

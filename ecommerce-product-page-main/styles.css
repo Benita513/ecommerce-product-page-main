@@ -1,0 +1,406 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Kumbh Sans", sans-serif;
+  background: #fff;
+  color: #1d2025;
+  padding: 20px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #68707d;
+  font-size: 0.95rem;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+.product-images {
+  max-width: 400px;
+}
+
+.main-image {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.thumbnails {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.thumbnails .thumb {
+  width: 80px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0.7;
+}
+
+.thumbnails .thumb.active,
+.thumbnails .thumb:hover {
+  border-color: orange;
+  opacity: 1;
+}
+
+.product-details {
+  max-width: 450px;
+}
+
+.company {
+  text-transform: uppercase;
+  color: orange;
+  font-size: 0.75rem;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.description {
+  color: #68707d;
+  font-size: 1rem;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.price-box {
+  margin-bottom: 25px;
+}
+
+.current-price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.discount {
+  background: #ffece3;
+  color: orange;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #b6bcc8;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.purchase {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.quantity {
+  background: #f7f8fd;
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.quantity button {
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  color: orange;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.quantity .amount {
+  font-weight: 700;
+}
+
+.add-to-cart {
+  background: orange;
+  border: none;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+/* ========== Responsive for tablets and below ========== */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .product-images,
+  .product-details {
+    max-width: 90%;
+  }
+
+  .main-image {
+    border-radius: 10px;
+  }
+
+  .thumbnails {
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .add-to-cart {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .purchase {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quantity {
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    display: none; /* optionally hide links on mobile */
+  }
+}
+
+/* ========== Portrait orientation ========== */
+@media (orientation: portrait) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product-details {
+    text-align: center;
+  }
+
+  .price-box {
+    text-align: center;
+  }
+}
+
+/* ========== Landscape orientation ========== */
+@media (orientation: landscape) and (max-width: 768px) {
+  .container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+
+  .product-images,
+  .product-details {
+    flex: 1 1 45%;
+  }
+}
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-links a {
+    color: black;
+    font-weight: 600;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+}
+/* Lightbox backdrop */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Lightbox content box */
+.lightbox-content {
+  position: relative;
+  background: white;
+  border-radius: 15px;
+  padding: 1rem;
+  max-width: 600px;
+  text-align: center;
+  width: 90%;
+}
+
+/* Main image */
+.main-lightbox-image {
+  width: 100%;
+  border-radius: 15px;
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  color: #ff7d1a;
+  cursor: pointer;
+}
+
+/* Prev/Next nav buttons */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: none;
+  font-size: 2rem;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.nav.left {
+  left: -25px;
+}
+
+.nav.right {
+  right: -25px;
+}
+
+/* Thumbnails */
+.lightbox-thumbnails {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.lightbox-thumbnails img {
+  width: 60px;
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: 0.6;
+  border: 2px solid transparent;
+}
+
+.lightbox-thumbnails img.active {
+  opacity: 1;
+  border: 2px solid #ff7d1a;
+}
+.cart-dropdown {
+  display: none;
+  position: absolute;
+  top: 80px;
+  right: 20px;
+  background: white;
+  width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  padding: 1rem;
+}
+.cart-dropdown button {
+  background: orange;
+  border: none;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.cart-dropdown h4 {
+  margin-bottom: 1rem;
+}
+
+.cart-content {
+  font-size: 0.9rem;
+  color: #68707d;
+}
